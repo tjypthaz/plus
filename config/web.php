@@ -27,6 +27,7 @@ $config = [
         '@npm'   => '@vendor/npm-asset',
     ],
     'components' => [
+        'session' => ['name' => 'GOS2SESSID'],
         'assetManager' => [
             'bundles' => [
                 'yii\bootstrap5\BootstrapAsset' => ['sourcePath' => null, 'css' => []],
