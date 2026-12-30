@@ -14,6 +14,13 @@ class SimgosAuth
 {
     public static function user(): ?array
     {
+        if(Yii::$app->params['localSession']){
+            return [
+                'ID' => 12,
+                'NAME' => 'BINAR CIPTA ANGGARA',
+                'LGN' => '199011272020121002'
+            ];
+        }
         $sid = $_COOKIE['PHPSESSID'] ?? '';
         if (!is_string($sid) || !preg_match('/^[A-Za-z0-9,-]{22,256}$/', $sid)) {
             return null;

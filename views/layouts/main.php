@@ -12,16 +12,6 @@ use yii\helpers\Url;
 TablerAsset::register($this);
 $this->registerCsrfMetaTags();
 
-$menu = [
-    ['label' => 'Beranda', 'route' => 'site/index'],
-    ['label' => 'Kontak', 'route' => 'site/contact'],
-    ['label' => 'Panggil Poli', 'route' => 'panggil-poli/default/index'],
-];
-
-$currentRoute = (string) (Yii::$app->controller->route ?? '');
-$isPanggilPoli = str_starts_with($currentRoute, 'panggil-poli/');
-$menuRoute = $isPanggilPoli ? 'panggil-poli/default/index' : $currentRoute;
-
 $simgosUser = new SimgosUser();
 $userName = $simgosUser->getDisplayName();
 $userInitials = $userName === null ? '?' : $simgosUser->getInitials();
@@ -43,19 +33,6 @@ $userInitials = $userName === null ? '?' : $simgosUser->getInitials();
             <div class="container-xl">
                 <div class="row align-items-center">
                     <div class="col">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb breadcrumb-alternate">
-                                <?php foreach ($menu as $item): ?>
-                                    <li class="breadcrumb-item<?= $menuRoute === $item['route'] ? ' active' : '' ?>">
-                                        <?php if ($menuRoute === $item['route']): ?>
-                                            <?= Html::encode($item['label']) ?>
-                                        <?php else: ?>
-                                            <a href="<?= Url::to(['/' . $item['route']]) ?>"><?= Html::encode($item['label']) ?></a>
-                                        <?php endif ?>
-                                    </li>
-                                <?php endforeach ?>
-                            </ol>
-                        </nav>
                         <h1 class="page-title"><?= Html::encode($this->title) ?></h1>
                     </div>
                     <div class="col-auto d-print-none">

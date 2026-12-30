@@ -10,11 +10,6 @@ $this->title = 'Menu Utama';
 $this->registerCssFile('@web/css/tabler-icons/tabler-icons-local.min.css');
 $this->registerCssFile('@web/css/menu.css');
 
-/**
- * Daftar menu berbentuk kotak berikon.
- *
- * @var array<int, array{label:string, desc:string, icon:string, color:string, route:array<string, mixed>|string, enabled:bool}>
- */
 $menus = [
     [
         'label' => 'tes',

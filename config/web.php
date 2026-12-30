@@ -57,9 +57,9 @@ $config = [
             ],
         ],
         'db' => $db,
-        'db_cp' => [
+        'db_simgos' => [
             'class' => 'yii\db\Connection',
-            'dsn' => 'mysql:host=194.169.45.187;dbname=cp_cokro',
+            'dsn' => 'mysql:host=194.169.45.187;dbname=aplikasi',
             'username' => 'gosplus',
             'password' => 'R5_t70kro',
             'charset' => 'utf8',
