@@ -33,26 +33,6 @@ $menuRoute = $isPanggilPoli ? 'panggil-poli/default/index' : $currentRoute;
 <body>
 <?php $this->beginBody() ?>
 <div class="page layout-fluid">
-    <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
-        <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-brand"><?= Html::encode(Yii::$app->name) ?></div>
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav pt-lg-3">
-                    <?php foreach ($menu as $item): ?>
-                        <li class="nav-item<?= $menuRoute === $item['route'] ? ' active' : '' ?>">
-                            <a class="nav-link" href="<?= Url::to(['/' . $item['route']]) ?>">
-                                <span class="nav-link-title"><?= Html::encode($item['label']) ?></span>
-                            </a>
-                        </li>
-                    <?php endforeach ?>
-                </ul>
-            </div>
-        </div>
-    </aside>
-
     <div class="page-wrapper">
         <div class="page-header">
             <div class="container-xl">

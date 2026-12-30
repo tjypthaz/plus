@@ -4,13 +4,11 @@ $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 
 $config = [
-    'id' => 'basic',
+    'id' => 'plus',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'modules' => [
-        'panggil-poli' => [
-            'class' => \app\modules\panggilpoli\PanggilPoliModule::class,
-        ],
+
     ],
     'container' => [
         'singletons' => [
@@ -59,12 +57,19 @@ $config = [
             ],
         ],
         'db' => $db,
+        'db_cp' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=194.169.45.187;dbname=cp_cokro',
+            'username' => 'gosplus',
+            'password' => 'R5_t70kro',
+            'charset' => 'utf8',
+        ],
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
-                'panggil-poli' => 'panggil-poli/default/index',
-                'panggil-poli/<action:[a-z0-9-]+>' => 'panggil-poli/default/<action>',            ],
+
+            ],
         ],
     ],
     'params' => $params,
