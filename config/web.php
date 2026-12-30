@@ -7,6 +7,11 @@ $config = [
     'id' => 'basic',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
+    'modules' => [
+        'panggil-poli' => [
+            'class' => \app\modules\panggilpoli\PanggilPoliModule::class,
+        ],
+    ],
     'container' => [
         'singletons' => [
             \yii\mail\MailerInterface::class => [
@@ -22,6 +27,12 @@ $config = [
         '@npm'   => '@vendor/npm-asset',
     ],
     'components' => [
+        'assetManager' => [
+            'bundles' => [
+                'yii\bootstrap5\BootstrapAsset' => ['sourcePath' => null, 'css' => []],
+                'yii\bootstrap5\BootstrapPluginAsset' => ['sourcePath' => null, 'js' => []],
+            ],
+        ],
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'pwptnhuT99vTpmfRPZgaZYYnpghkDWzt',
@@ -47,14 +58,13 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
-            ],
+                'panggil-poli' => 'panggil-poli/default/index',
+                'panggil-poli/<action:[a-z0-9-]+>' => 'panggil-poli/default/<action>',            ],
         ],
-        */
     ],
     'params' => $params,
 ];
