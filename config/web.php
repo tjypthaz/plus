@@ -60,8 +60,8 @@ $config = [
         'db_simgos' => [
             'class' => 'yii\db\Connection',
             'dsn' => 'mysql:host=194.169.45.187;dbname=aplikasi',
-            'username' => 'gosplus',
-            'password' => 'R5_t70kro',
+            'username' => $params['simgosDb']['username'],
+            'password' => $params['simgosDb']['password'],
             'charset' => 'utf8',
         ],
         'urlManager' => [
