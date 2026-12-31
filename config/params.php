@@ -10,6 +10,7 @@ $params = [
     'senderEmail' => 'noreply@example.com',
     'senderName' => 'Example.com mailer',
     'icon-framework' => \kartik\icons\Icon::FAS,
+    'bsVersion' => '5.x',
 ];
 
 $localFile = __DIR__ . '/params_local.php';

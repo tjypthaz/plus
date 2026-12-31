@@ -8,7 +8,9 @@ $config = [
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'modules' => [
-
+        'laporan' => [
+            'class' => \app\modules\laporan\Module::class,
+        ],
     ],
     'container' => [
         'singletons' => [
@@ -59,7 +61,14 @@ $config = [
         'db' => $db,
         'db_simgos' => [
             'class' => 'yii\db\Connection',
-            'dsn' => 'mysql:host=194.169.45.245;dbname=aplikasi',
+            'dsn' => 'mysql:host=' . $params['simgosDb']['hostname'] . ';dbname=' . $params['simgosDb']['database'],
+            'username' => $params['simgosDb']['username'],
+            'password' => $params['simgosDb']['password'],
+            'charset' => 'utf8',
+        ],
+        'db_simgos_read' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=194.169.46.66;dbname=' . $params['simgosDb']['database'],
             'username' => $params['simgosDb']['username'],
             'password' => $params['simgosDb']['password'],
             'charset' => 'utf8',
@@ -68,7 +77,7 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
-
+                'laporan' => 'laporan/laporan/index',
             ],
         ],
     ],
