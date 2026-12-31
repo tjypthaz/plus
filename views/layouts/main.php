@@ -8,6 +8,7 @@ use app\components\SimgosUser;
 use yii\bootstrap5\Alert;
 use yii\bootstrap5\Html;
 use yii\helpers\Url;
+use kartik\icons\Icon;
 
 TablerAsset::register($this);
 $this->registerCsrfMetaTags();
@@ -64,6 +65,7 @@ $userInitials = $userName === null ? '?' : $simgosUser->getInitials();
         </main>
     </div>
 </div>
+<?php Icon::map($this); ?>
 <?php $this->endBody() ?>
 </body>
 </html>

@@ -9,7 +9,7 @@ $params = [
     'adminEmail' => 'admin@example.com',
     'senderEmail' => 'noreply@example.com',
     'senderName' => 'Example.com mailer',
-    'simgosAuthUrl' => 'http://localhost/webservice/authentication/isAuthenticate',
+    'icon-framework' => \kartik\icons\Icon::FAS,
 ];
 
 $localFile = __DIR__ . '/params_local.php';

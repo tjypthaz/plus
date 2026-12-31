@@ -59,7 +59,7 @@ $config = [
         'db' => $db,
         'db_simgos' => [
             'class' => 'yii\db\Connection',
-            'dsn' => 'mysql:host=194.169.45.187;dbname=aplikasi',
+            'dsn' => 'mysql:host=194.169.45.245;dbname=aplikasi',
             'username' => $params['simgosDb']['username'],
             'password' => $params['simgosDb']['password'],
             'charset' => 'utf8',
