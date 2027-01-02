@@ -8,6 +8,9 @@ $config = [
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'modules' => [
+        'panggil-poli' => [
+            'class' => \app\modules\panggilpoli\Module::class,
+        ],
         'laporan' => [
             'class' => \app\modules\laporan\Module::class,
         ],
@@ -77,6 +80,9 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'panggil-poli/display' => 'panggil-poli/default/display',
+                'panggil-poli/api' => 'panggil-poli/default/api',
+                'panggil-poli' => 'panggil-poli/default/index',
                 'laporan' => 'laporan/laporan/index',
             ],
         ],
