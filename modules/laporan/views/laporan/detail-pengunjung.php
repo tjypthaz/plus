@@ -1,5 +1,6 @@
 <?php
 
+use app\helpers\MyHelper;
 use kartik\icons\Icon;
 use kartik\switchinput\SwitchInput;
 use yii\bootstrap5\Modal;
@@ -133,7 +134,8 @@ if ($excelData != '[]') {
         'Tanggal Rujukan',
         'Asal Rujukan',
         'Status Kunjungan',
-        'Status Kasir',
+        'Final Kasir',
+        'Kunci Kasir',
         'Nomor Antrian',
         'ICD Diagnosa Utama',
         'Diagnosa Utama',
@@ -143,12 +145,13 @@ if ($excelData != '[]') {
         'Kelas BPJS',
         'Bupel',
         'Jenis Peserta BPJS',
+        'Nomor Surkon',
     ];
     $header = htmlspecialchars(Json::encode($header));
     ?>
     <div class="row">
         <div class="col text-right">
-            <form action="<?= Url::toRoute(['toexcel'])?>" method="post">
+            <form action="<?= Url::toRoute(['/site/toexcel'])?>" method="post">
                 <input type="hidden" name="<?= Yii::$app->request->csrfParam; ?>" value="<?= Yii::$app->request->csrfToken; ?>" />
                 <input type="hidden" name="namaFile" value="Detail Pengunjung">
                 <textarea name="excelData" style="display: none;">
@@ -182,9 +185,9 @@ if ($excelData != '[]') {
                 $color = $index['isBupel'] ? 'success' : 'danger';
                 $surkon = $index['noSurkon'] == '' ? 'danger' : 'success';
                 return $index['noRm'] . '<br>' .
-                    Html::a($index['namaPasien'], Url::to(['pasien','noRm' => $index['noRm']]), ['class' => 'btn btn-success btn-sm']) .
-                    "<br><label class='bg-{$color} mt-1 p-1'>BuPel</label>
-                    <label class='bg-" . $surkon . " p-1'>Surkon</label>";
+                    Html::a($index['namaPasien'], Url::to(['/pasien/dashboard','noRm' => $index['noRm']]), ['class' => 'btn btn-success btn-sm']) .
+                    "<br><label class='bg-{$color} mt-1 p-1 text-white'>BuPel</label>
+                    <label class='bg-" . $surkon . " p-1 text-white'>Surkon</label>";
             },
             'format' => 'raw'
         ],
@@ -206,12 +209,9 @@ if ($excelData != '[]') {
         [
             'attribute' => 'nomorRujukan',
             'value' => function ($index) {
-                return Html::a($index['namaFaskes'] . '<br>' . $index['nomorRujukan'] . '<br>' . $index['tanggalRujukan'], '#', [
-                    'class' => 'btn btn-outline-dark btn-sm modalButton mb-1',
-                    'value' => Url::to(['/antrian/surkon/ubah-rujukan',
-                        'nOpen' => $index['idReg'],
-                        'noRm' => $index['noRm'],
-                    ])
+                $tanggalRujukanPlus89 = date('Y-m-d', strtotime($index['tanggalRujukan'] . ' +89 days'));
+                return Html::a($index['namaFaskes'] . '<br>' . $index['nomorRujukan'] . '<br>' . MyHelper::formatTanggal($index['tanggalRujukan']) . ' sd ' . MyHelper::formatTanggal($tanggalRujukanPlus89), '#', [
+                    'class' => 'btn btn-outline-dark btn-sm',
                 ]);
             },
             'format' => 'raw'
@@ -234,8 +234,8 @@ if ($excelData != '[]') {
                 $bgKunci = $kunciKasir == 'Tidak' ? 'danger' : 'success';
                 $bgFinal = $finalKasir == 'Tidak' ? 'danger' : 'success';
                 return $userFile . "<br>
-                    <label class='bg-" . $bgKunci . " p-1'>Kunci</label>
-                    <label class='bg-" . $bgFinal . " p-1'>Final</label>";
+                    <label class='bg-" . $bgKunci . " p-1 text-white'>Kunci</label>
+                    <label class='bg-" . $bgFinal . " p-1 text-white'>Final</label>";
             },
             'format' => 'raw'
         ],

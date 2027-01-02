@@ -22,6 +22,11 @@ class Module extends BaseModule
      */
     public array $sidebarItems = [
         [
+            'label' => 'Menu Utama',
+            'icon' => 'home',
+            'route' => '/site',
+        ],
+        [
             'label' => 'Dashboard',
             'icon' => 'tachometer-alt',
             'route' => '/laporan/laporan/index',
@@ -30,11 +35,6 @@ class Module extends BaseModule
             'label' => 'Detail Pengunjung',
             'icon' => 'chart-bar',
             'route' => '/laporan/laporan/detail-pengunjung',
-        ],
-        [
-            'label' => 'Menu Utama',
-            'icon' => 'home',
-            'route' => '/site',
         ],
     ];
 
